@@ -33,7 +33,7 @@
 </style>
   <script type="module">
 const $ = (q, root = document) => root.querySelector(q);
-const $ = (q, root = document) => [...root.querySelectorAll(q)];
+const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 async function readJSON(path) {
@@ -90,8 +90,8 @@ $("#device-search").addEventListener("input", renderDevices);
 $("#device-type").addEventListener("change", renderDevices);
 $("#device-brand").addEventListener("change", renderDevices);
 $("#device-sort").addEventListener("change", renderDevices);
-$("[data-tool-filter]").forEach(button => button.addEventListener("click", () => {
-  $("[data-tool-filter]").forEach(item => item.classList.toggle("active", item === button));
+$$("[data-tool-filter]").forEach(button => button.addEventListener("click", () => {
+  $$("[data-tool-filter]").forEach(item => item.classList.toggle("active", item === button));
   renderTools(button.dataset.toolFilter);
 }));
 const navToggle = $(".nav-toggle");
