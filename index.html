@@ -40,7 +40,7 @@
 </style>
   <script>
 const $ = (q, root = document) => root.querySelector(q);
-const $ = (q, root = document) => [...root.querySelectorAll(q)];
+const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 async function readJSON(path) {
